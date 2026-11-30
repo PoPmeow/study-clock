@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Study clock</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#191919;overflow:hidden}
+body{display:flex;gap:2vw;padding:4px;align-items:center;justify-content:center}
+.c{position:relative;width:min(48vw,calc((100vh - 8px)*1.02));height:min(47vw,calc(100vh - 8px));border-radius:10px;background:linear-gradient(#5cbf73 50%,#4fb166 50%);color:#fff;display:flex;align-items:center;justify-content:center;font:min(31vw,66vh)/1 Anton,Impact,"Arial Narrow Bold","Arial Narrow",sans-serif}
+.c::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#191919}
+.c small{position:absolute;right:8px;bottom:4px;z-index:1;font:600 clamp(10px,4vw,14px)/1.5 "Leelawadee UI",Thonburi,"Noto Sans Thai",sans-serif}
+.f{animation:f .45s}
+@keyframes f{50%{transform:rotateX(60deg)}}
+@media(prefers-reduced-motion:reduce){.f{animation:none}}
+</style>
+<div class="c" id="h"><span></span></div>
+<div class="c" id="m"><span></span><small id="d"></small></div>
+<script>
+const $=i=>document.getElementById(i),z=n=>String(n).padStart(2,"0");
+const days=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
+function set(e,v){const t=e.firstChild;if(t.textContent===v)return;t.textContent=v;e.classList.remove("f");void e.offsetWidth;e.classList.add("f")}
+function tick(){const n=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Bangkok"}));set($("h"),z(n.getHours()));set($("m"),z(n.getMinutes()));$("d").textContent="วัน"+days[n.getDay()]}
+tick();setInterval(tick,1000);
+</script>
+</html>
